@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Milyardir — Collection Olfactive Premium</title>
+    <link rel="icon" type="image/png" href="logo-milyardir.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
@@ -73,34 +74,16 @@
             100% { transform: translate(40px, 30px) scale(1.15); }
         }
 
-        .brand-seal {
-            width: 96px; height: 96px;
-            border: 2px solid var(--gold);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Playfair Display', serif;
-            font-size: 2.4rem;
-            color: var(--gold);
-            margin-bottom: 2rem;
-            position: relative;
-            animation: pulse-glow 3s ease-in-out infinite;
+        .hero-logo {
+            width: min(340px, 84vw);
+            height: auto;
+            margin-bottom: 1.8rem;
+            filter: drop-shadow(0 0 22px rgba(201,169,110,0.35)) saturate(1.35) brightness(1.08);
+            animation: logo-fade 1.2s ease forwards, logo-float 5s ease-in-out infinite;
+            opacity: 0;
         }
-        .brand-seal::after {
-            content: '';
-            position: absolute;
-            inset: -8px;
-            border: 1px solid rgba(201,169,110,0.25);
-            border-radius: 50%;
-            animation: seal-spin 10s linear infinite;
-            border-top-color: transparent;
-        }
-        @keyframes seal-spin { to { transform: rotate(360deg); } }
-        @keyframes pulse-glow {
-            0%, 100% { box-shadow: 0 0 20px rgba(201,169,110,0.15); }
-            50% { box-shadow: 0 0 50px rgba(201,169,110,0.4); }
-        }
+        @keyframes logo-fade { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes logo-float { 0%,100% { filter: drop-shadow(0 0 22px rgba(201,169,110,0.35)) saturate(1.35) brightness(1.08); } 50% { filter: drop-shadow(0 0 40px rgba(201,169,110,0.55)) saturate(1.5) brightness(1.15); } }
 
         .hero h1 {
             font-family: 'Playfair Display', serif;
@@ -233,33 +216,48 @@
         .search-input::placeholder { color: var(--text-secondary); opacity: .5; }
         .search-input:focus { border-color: var(--gold); box-shadow: 0 0 20px rgba(201,169,110,.12); }
 
-        .filters-chips {
-            display: flex;
-            gap: .5rem;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-        .chip {
-            background: transparent;
+        .filter-select-wrap { position: relative; width: 100%; max-width: 420px; }
+        .filter-select-wrap select {
+            width: 100%;
+            appearance: none;
+            -webkit-appearance: none;
+            background: var(--bg-card);
             border: 1px solid var(--border);
-            color: var(--text-secondary);
-            padding: .42rem 1.05rem;
             border-radius: 50px;
+            padding: .7rem 3rem .7rem 2.8rem;
             font-family: 'Raleway', sans-serif;
-            font-size: .72rem;
-            letter-spacing: .08em;
+            font-size: .84rem;
+            color: var(--text-primary);
+            outline: none;
             cursor: pointer;
-            transition: all .35s ease;
-            text-transform: uppercase;
-            white-space: nowrap;
+            transition: border-color .3s ease, box-shadow .3s ease;
         }
-        .chip:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,169,110,.06); }
-        .chip.active {
-            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
-            color: var(--bg-dark);
+        .filter-select-wrap select:focus, .filter-select-wrap select:hover {
             border-color: var(--gold);
-            font-weight: 600;
-            box-shadow: 0 4px 18px rgba(201,169,110,.3);
+            box-shadow: 0 0 20px rgba(201,169,110,.12);
+        }
+        .filter-select-wrap .select-icon {
+            position: absolute;
+            left: 1.1rem; top: 50%;
+            transform: translateY(-50%);
+            width: 17px; height: 17px;
+            color: var(--gold);
+            pointer-events: none;
+        }
+        .filter-select-wrap::after {
+            content: '';
+            position: absolute;
+            right: 1.15rem; top: 50%;
+            width: 8px; height: 8px;
+            border-right: 1.5px solid var(--gold);
+            border-bottom: 1.5px solid var(--gold);
+            transform: translateY(-70%) rotate(45deg);
+            pointer-events: none;
+        }
+        .filter-select-wrap select option {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            padding: .4rem;
         }
 
         /* ============ MAIN ============ */
@@ -415,6 +413,13 @@
             letter-spacing: .12em;
             margin-bottom: .4rem;
         }
+        .footer-logo {
+            width: min(220px, 70vw);
+            height: auto;
+            margin-bottom: .9rem;
+            opacity: .85;
+            filter: drop-shadow(0 0 14px rgba(201,169,110,0.25)) saturate(1.2);
+        }
         footer p { font-size: .72rem; color: var(--text-secondary); letter-spacing: .12em; }
 
         .no-results { display: none; text-align: center; padding: 4rem 2rem; color: var(--text-secondary); font-style: italic; }
@@ -429,8 +434,35 @@
         }
 
         @media (max-width: 768px) {
-            .stats { gap: 2rem; }
-            .stat-number { font-size: 2.1rem; }
+            .stats { gap: 1.6rem 2.4rem; padding: 2.2rem 1rem; }
+            .stat-number { font-size: 2rem; }
+
+            .hero { padding: 3rem 1.25rem; min-height: calc(100vh - 0px); }
+            .hero h1 { font-size: clamp(1.9rem, 9vw, 3rem); letter-spacing: .1em; }
+            .hero h1 span { font-size: .4em; letter-spacing: .4em; }
+            .hero p { font-size: .94rem; line-height: 1.75; }
+            .hero-cta { font-size: .74rem; padding: .9rem 2.1rem; margin-top: 2rem; }
+            .hero-logo { width: min(300px, 78vw); margin-bottom: 1.4rem; }
+
+            .controls { padding: .75rem 1rem; }
+            .controls-inner { gap: .55rem; }
+            .filter-select-wrap select { font-size: .78rem; padding: .68rem 2.6rem .68rem 2.6rem; }
+
+            main { padding: 2rem 1rem 3.5rem; }
+            .section-title { flex-wrap: wrap; gap: .8rem; }
+            .section-title h2 { font-size: 1.3rem; }
+            .price-grid { gap: .8rem; grid-template-columns: repeat(2, 1fr); }
+            .price-card { padding: 1.2rem 1rem; }
+            .price-card .p-format strong { font-size: 1.15rem; }
+            .price-card .p-type { font-size: .6rem; }
+
+            table.tbl { font-size: .76rem; }
+            table.tbl td, table.tbl th { padding: .7rem .75rem; }
+        }
+        @media (max-width: 400px) {
+            .stats { gap: 1.2rem 1.6rem; }
+            .stat { flex: 1 1 40%; }
+            .scroll-cue { display: none; }
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -443,8 +475,8 @@
     <section class="hero">
         <div class="hero-glow g1"></div>
         <div class="hero-glow g2"></div>
-        <div class="brand-seal">M</div>
-        <h1>MILYARDIR<span>Collection Olfactive de Luxe</span></h1>
+        <img class="hero-logo" src="logo-milyardir.png" alt="Logo Milyardir">
+        <h1>COLLECTION OLFACTIVE<span>Parfums &amp; huiles de luxe</span></h1>
         <div class="hero-line"></div>
         <p>Tarifs uniques pour toute la collection. Parfums en formats 50 ml et 15 ml, huiles en 20 ml et 10 ml.</p>
         <button class="hero-cta" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">Explorer la collection</button>
@@ -461,7 +493,10 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
                 <input type="text" class="search-input" id="searchInput" placeholder="Rechercher un parfum...">
             </div>
-            <div class="filters-chips" id="filters"></div>
+            <div class="filter-select-wrap">
+                <svg class="select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                <select id="filters" aria-label="Filtrer par catégorie"></select>
+            </div>
         </div>
     </div>
 
@@ -527,7 +562,7 @@
     </div>
 
     <footer>
-        <div class="f-brand">MILYARDIR</div>
+        <img class="footer-logo" src="logo-milyardir.png" alt="Logo Milyardir">
         <p>&copy; 2026 Milyardir — Tous droits réservés</p>
     </footer>
 
@@ -638,9 +673,10 @@ statObserver.observe(document.getElementById('stats'));
 
 /* ---------- FILTERS ---------- */
 const filtersEl = document.getElementById('filters');
-filtersEl.innerHTML = `<button class="chip active" data-family="all">Tous · ${data.length}</button>` +
+filtersEl.innerHTML =
+    `<option value="all">Tous les parfums · ${data.length}</option>` +
     families.map(f =>
-        `<button class="chip" data-family="${f}">${familyConfig[f]?.icon || "🔮"} ${f} · ${familyCount(f)}</button>`
+        `<option value="${f}">${familyConfig[f]?.icon || "🔮"} ${f} · ${familyCount(f)}</option>`
     ).join('');
 
 let activeFilter = 'all', searchQuery = '';
@@ -667,12 +703,8 @@ function render() {
 }
 
 /* ---------- EVENTS ---------- */
-filtersEl.addEventListener('click', e => {
-    const chip = e.target.closest('.chip');
-    if (!chip) return;
-    filtersEl.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-    chip.classList.add('active');
-    activeFilter = chip.dataset.family;
+filtersEl.addEventListener('change', e => {
+    activeFilter = e.target.value;
     render();
 });
 
