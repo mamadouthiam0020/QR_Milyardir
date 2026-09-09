@@ -150,8 +150,6 @@
             color: var(--bg-dark);
             box-shadow: 0 8px 30px rgba(201,169,110,0.35);
         }
-
-        /* Scroll cue */
         .scroll-cue {
             position: absolute;
             bottom: 2.2rem;
@@ -194,7 +192,7 @@
             margin-top: .3rem;
         }
 
-        /* ============ CONTROLS ============ */
+        /* ============ CONTROLS (sticky) ============ */
         .controls {
             position: sticky;
             top: 0;
@@ -203,14 +201,14 @@
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border);
-            padding: 1rem 1.5rem;
+            padding: .9rem 1.5rem;
         }
         .controls-inner {
-            max-width: 1400px;
+            max-width: 1100px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: .8rem;
+            gap: .7rem;
             align-items: center;
         }
         .search-wrapper { position: relative; width: 100%; max-width: 420px; }
@@ -225,7 +223,7 @@
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 50px;
-            padding: .75rem 1.4rem .75rem 2.8rem;
+            padding: .7rem 1.4rem .7rem 2.8rem;
             font-family: 'Raleway', sans-serif;
             font-size: .88rem;
             color: var(--text-primary);
@@ -245,7 +243,7 @@
             background: transparent;
             border: 1px solid var(--border);
             color: var(--text-secondary);
-            padding: .45rem 1.1rem;
+            padding: .42rem 1.05rem;
             border-radius: 50px;
             font-family: 'Raleway', sans-serif;
             font-size: .72rem;
@@ -264,58 +262,33 @@
             box-shadow: 0 4px 18px rgba(201,169,110,.3);
         }
 
-        /* ============ VIEW MODE TOGGLE ============ */
-        .view-toggle {
-            display: flex;
-            gap: .35rem;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 50px;
-            padding: .25rem;
-        }
-        .view-btn {
-            border: none;
-            background: transparent;
-            color: var(--text-secondary);
-            padding: .4rem .9rem;
-            border-radius: 50px;
-            font-size: .72rem;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all .3s ease;
-            font-family: 'Raleway', sans-serif;
-        }
-        .view-btn.active { background: var(--gold); color: var(--bg-dark); font-weight: 600; }
+        /* ============ MAIN ============ */
+        main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
 
-        /* ============ CAROUSEL (swipe gallery) ============ */
-        main { max-width: 1400px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
-
-        .family-block { margin-bottom: 3.5rem; }
-        .family-head {
+        /* --- Section title --- */
+        .section-title {
             display: flex;
             align-items: center;
             gap: 1rem;
-            margin-bottom: 1.4rem;
+            margin-bottom: 1.6rem;
         }
-        .family-badge {
+        .section-icon {
             width: 46px; height: 46px;
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.35rem;
-            flex-shrink: 0;
             background: rgba(201,169,110,.1);
             border: 1px solid var(--border);
         }
-        .family-head h2 {
+        .section-title h2 {
             font-family: 'Playfair Display', serif;
             font-size: 1.5rem;
             font-weight: 400;
             letter-spacing: .04em;
         }
-        .family-head h2 small {
+        .section-title small {
             font-family: 'Raleway', sans-serif;
             font-size: .68rem;
             font-weight: 400;
@@ -324,162 +297,94 @@
             text-transform: uppercase;
             margin-left: .5rem;
         }
-        .family-arrows { margin-left: auto; display: flex; gap: .5rem; }
-        .arrow-btn {
-            width: 38px; height: 38px;
-            border: 1px solid var(--border);
-            border-radius: 50%;
-            background: transparent;
-            color: var(--gold);
-            font-size: 1.1rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all .3s ease;
-        }
-        .arrow-btn:hover { background: var(--gold); color: var(--bg-dark); border-color: var(--gold); }
-        .arrow-btn:disabled { opacity: .3; cursor: default; }
 
-        /* Track */
-        .carousel {
-            position: relative;
-            overflow: hidden;
-            border-radius: 18px;
-            -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
-            mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
-        }
-        .carousel-track {
-            display: flex;
+        /* --- Price reference (une seule fois) --- */
+        .price-reference { margin-bottom: 3.5rem; opacity: 0; transform: translateY(20px); }
+        .price-reference.visible { opacity: 1; transform: translateY(0); transition: opacity .7s ease, transform .7s ease; }
+
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
             gap: 1rem;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            padding: .4rem 2.5rem 1.2rem;
-            cursor: grab;
-            scrollbar-width: none;
         }
-        .carousel-track::-webkit-scrollbar { display: none; }
-        .carousel-track.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto !important; }
-        .carousel-track.dragging .perfume-card { pointer-events: none; }
-
-        .perfume-card {
-            flex: 0 0 320px;
-            scroll-snap-align: start;
+        .price-card {
             background: linear-gradient(160deg, var(--bg-card), #131316);
             border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 1.6rem 1.4rem;
+            border-radius: 16px;
+            padding: 1.5rem 1.4rem;
             position: relative;
             overflow: hidden;
-            transition: transform .45s cubic-bezier(.23,1,.32,1), border-color .4s ease, box-shadow .4s ease;
+            transition: transform .4s ease, border-color .4s ease, box-shadow .4s ease;
         }
-        .perfume-card::after {
+        .price-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(201,169,110,.4);
+            box-shadow: 0 20px 44px rgba(0,0,0,.45);
+        }
+        .price-card .p-type {
+            font-size: .64rem;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: .9rem;
+        }
+        .price-card .p-formats { display: flex; gap: 1.2rem; }
+        .price-card .p-format { font-size: .86rem; font-weight: 300; }
+        .price-card .p-format strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--gold-light);
+            font-weight: 400;
+            margin-bottom: .1rem;
+        }
+        .price-card .p-format span { color: var(--text-secondary); font-size: .66rem; letter-spacing: .06em; }
+        .price-card::after {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 2px;
+            top: 0; left: 0; right: 0; height: 2px;
             background: linear-gradient(90deg, transparent, var(--gold), transparent);
             opacity: 0;
             transition: opacity .4s ease;
         }
-        .perfume-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(201,169,110,.4);
-            box-shadow: 0 24px 50px rgba(0,0,0,.45);
-        }
-        .perfume-card:hover::after { opacity: 1; }
+        .price-card:hover::after { opacity: 1; }
 
-        .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: .9rem; }
-        .card-family-tag {
-            font-size: .62rem;
-            letter-spacing: .14em;
-            text-transform: uppercase;
-            color: var(--gold);
-            background: rgba(201,169,110,.09);
-            padding: .28rem .7rem;
-            border-radius: 20px;
-            border: 1px solid rgba(201,169,110,.16);
-        }
-        .card-number {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.9rem;
-            color: rgba(201,169,110,.14);
-            font-weight: 700;
-            line-height: 1;
-        }
-        .card-name {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.25rem;
-            color: var(--text-primary);
-            margin-bottom: 1.1rem;
-            min-height: 1.6em;
-        }
-
-        /* Price table */
-        .price-table {
-            width: 100%;
-            border-collapse: collapse;
-            border-radius: 12px;
+        /* --- Product table --- */
+        .catalog-table-wrap {
+            border: 1px solid var(--border);
+            border-radius: 14px;
             overflow: hidden;
-            font-size: .76rem;
-            border: 1px solid rgba(201,169,110,.1);
+            background: var(--bg-card);
+            opacity: 0; transform: translateY(20px);
         }
-        .price-table thead { background: rgba(201,169,110,.1); }
-        .price-table th {
-            font-weight: 600;
-            font-size: .66rem;
+        .catalog-table-wrap.visible { opacity: 1; transform: translateY(0); transition: opacity .7s ease, transform .7s ease; }
+        .catalog-table-wrap .scroll-hint {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .7rem 1rem;
+            font-size: .68rem;
             letter-spacing: .14em;
             text-transform: uppercase;
-            color: var(--gold);
-            padding: .55rem .4rem;
-            text-align: center;
-        }
-        .price-table td {
-            padding: .5rem .4rem;
-            text-align: center;
             color: var(--text-secondary);
-            border-top: 1px solid rgba(201,169,110,.08);
+            background: rgba(201,169,110,.05);
+            border-bottom: 1px solid var(--border);
         }
-        .price-table td:first-child {
-            color: var(--text-primary);
-            font-weight: 600;
-            font-size: .68rem;
-            text-align: left;
-            padding-left: .8rem;
-            white-space: nowrap;
-        }
-        .price-table td.price-value {
-            color: var(--gold-light);
-            font-weight: 600;
-            font-size: .82rem;
-            white-space: nowrap;
-        }
-        .price-table tbody tr { transition: background .3s ease; }
-        .price-table tbody tr:hover { background: rgba(201,169,110,.05); }
+        @media (min-width: 680px) { .catalog-table-wrap .scroll-hint { display: none; } }
 
-        /* Entrance */
-        .family-block { opacity: 0; transform: translateY(24px); }
-        .family-block.visible { opacity: 1; transform: translateY(0); transition: opacity .7s ease, transform .7s ease; }
-
-        /* ============ TABLE VIEW ============ */
-        .table-view { display: none; }
-        .table-view.show { display: block; }
-        .gallery-view.show { display: block; }
-        .gallery-view { display: none; }
+        .table-scroll { overflow-x: auto; }
 
         table.tbl {
             width: 100%;
             border-collapse: collapse;
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            font-size: .78rem;
+            font-size: .8rem;
+            min-width: 560px;
         }
         table.tbl thead { background: rgba(201,169,110,.1); }
         table.tbl th {
             text-align: left;
             padding: .9rem 1rem;
-            font-size: .66rem;
+            font-size: .64rem;
             letter-spacing: .16em;
             text-transform: uppercase;
             color: var(--gold);
@@ -493,8 +398,9 @@
         }
         table.tbl tbody tr { transition: background .3s ease; }
         table.tbl tbody tr:hover { background: rgba(201,169,110,.05); }
-        table.tbl td:first-child { color: var(--text-primary); font-weight: 600; font-family: 'Playfair Display', serif; font-size: .92rem; }
-        table.tbl td.tnum { font-weight: 600; color: var(--gold-light); white-space: nowrap; }
+        table.tbl td:first-child { color: var(--text-secondary); font-size: .72rem; width: 44px; }
+        table.tbl td:nth-child(2) { color: var(--text-primary); font-weight: 600; font-family: 'Playfair Display', serif; font-size: .95rem; white-space: nowrap; }
+        table.tbl .fam { white-space: nowrap; }
 
         /* ============ FOOTER ============ */
         footer {
@@ -513,15 +419,18 @@
 
         .no-results { display: none; text-align: center; padding: 4rem 2rem; color: var(--text-secondary); font-style: italic; }
 
+        .note-bar {
+            margin-top: 1.2rem;
+            text-align: center;
+            font-size: .7rem;
+            color: var(--text-secondary);
+            letter-spacing: .08em;
+            font-style: italic;
+        }
+
         @media (max-width: 768px) {
             .stats { gap: 2rem; }
             .stat-number { font-size: 2.1rem; }
-            .perfume-card { flex-basis: 280px; }
-            .carousel-track { padding: .4rem 1.2rem 1.2rem; }
-            .family-arrows { display: none; }
-        }
-        @media (max-width: 480px) {
-            .perfume-card { flex-basis: calc(100vw - 5rem); }
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -537,9 +446,9 @@
         <div class="brand-seal">M</div>
         <h1>MILYARDIR<span>Collection Olfactive de Luxe</span></h1>
         <div class="hero-line"></div>
-        <p>Glissez horizontalement à travers nos familles olfactives et découvrez chaque flacon, ses formats et ses tarifs.</p>
+        <p>Tarifs uniques pour toute la collection. Parfums en formats 50 ml et 15 ml, huiles en 20 ml et 10 ml.</p>
         <button class="hero-cta" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">Explorer la collection</button>
-        <div class="scroll-cue"><span>Balayez</span><div class="dot"></div></div>
+        <div class="scroll-cue"><span>Défiler</span><div class="dot"></div></div>
     </section>
 
     <!-- STATS -->
@@ -553,17 +462,64 @@
                 <input type="text" class="search-input" id="searchInput" placeholder="Rechercher un parfum...">
             </div>
             <div class="filters-chips" id="filters"></div>
-            <div class="view-toggle">
-                <button class="view-btn active" data-view="gallery">Galerie</button>
-                <button class="view-btn" data-view="table">Tableau</button>
-            </div>
         </div>
     </div>
 
     <!-- CATALOGUE -->
     <main id="catalogue">
-        <div class="gallery-view show" id="galleryView"></div>
-        <div class="table-view" id="tableView"></div>
+
+        <!-- Référentiel de prix (une seule fois) -->
+        <section class="price-reference" id="priceRef">
+            <div class="section-title">
+                <div class="section-icon">💎</div>
+                <h2>Nos tarifs<small>valables pour tous les parfums</small></h2>
+            </div>
+            <div class="price-grid">
+                <div class="price-card">
+                    <div class="p-type">Parfum — Grand</div>
+                    <div class="p-formats">
+                        <div class="p-format"><strong>15.000</strong><span>50 ml</span></div>
+                    </div>
+                </div>
+                <div class="price-card">
+                    <div class="p-type">Parfum — Petit</div>
+                    <div class="p-formats">
+                        <div class="p-format"><strong>4.000</strong><span>15 ml</span></div>
+                    </div>
+                </div>
+                <div class="price-card">
+                    <div class="p-type">Huile — Grand</div>
+                    <div class="p-formats">
+                        <div class="p-format"><strong>6.000</strong><span>20 ml</span></div>
+                    </div>
+                </div>
+                <div class="price-card">
+                    <div class="p-type">Huile — Petit</div>
+                    <div class="p-formats">
+                        <div class="p-format"><strong>3.000</strong><span>10 ml</span></div>
+                    </div>
+                </div>
+            </div>
+            <p class="note-bar">Les prix affichés s'appliquent à l'ensemble de la collection — aucun prix répété pour chaque parfum.</p>
+        </section>
+
+        <!-- Catalogue -->
+        <section class="catalog-table-wrap" id="catalogWrap">
+            <div class="scroll-hint">↔ Balayez le tableau pour voir toutes les colonnes</div>
+            <div class="table-scroll">
+                <table class="tbl">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Parfum</th>
+                            <th>Catégorie</th>
+                            <th>Format</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody"></tbody>
+                </table>
+            </div>
+        </section>
     </main>
 
     <div class="no-results" id="noResults">
@@ -629,40 +585,42 @@ const perfumes = [
 ];
 
 const familyConfig = {
-    "Oud":              { icon: "🪵", order: 1 },
-    "Boisé":            { icon: "🌲", order: 2 },
-    "Boisé & Ambré":    { icon: "🪵", order: 3 },
-    "Boisé & Oriental": { icon: "🌙", order: 4 },
-    "Floral":           { icon: "🌸", order: 5 },
-    "Floral & Ambré":   { icon: "🌹", order: 6 },
-    "Floral & Boisé":   { icon: "🌿", order: 7 },
-    "Floral & Fruité":  { icon: "🌷", order: 8 },
-    "Floral & Musqué":  { icon: "💐", order: 9 },
-    "Floral/Frais":     { icon: "🌺", order: 10 },
-    "Frais":            { icon: "❄️", order: 11 },
-    "Frais & Boisé":    { icon: "🏔️", order: 12 },
-    "Ambré & Oriental": { icon: "✨", order: 13 },
-    "Gourmand":         { icon: "🍯", order: 14 },
-    "Gourmand & Ambré": { icon: "🍬", order: 15 },
-    "Gourmand & Floral":{ icon: "🍰", order: 16 },
-    "Musc":             { icon: "🤍", order: 17 },
-    "Fruité":           { icon: "🍑", order: 18 },
-    "Agrumes":          { icon: "🍋", order: 19 }
+    "Oud":              { icon: "🪵" },
+    "Boisé":            { icon: "🌲" },
+    "Boisé & Ambré":    { icon: "🪵" },
+    "Boisé & Oriental": { icon: "🌙" },
+    "Floral":           { icon: "🌸" },
+    "Floral & Ambré":   { icon: "🌹" },
+    "Floral & Boisé":   { icon: "🌿" },
+    "Floral & Fruité":  { icon: "🌷" },
+    "Floral & Musqué":  { icon: "💐" },
+    "Floral/Frais":     { icon: "🌺" },
+    "Frais":            { icon: "❄️" },
+    "Frais & Boisé":    { icon: "🏔️" },
+    "Ambré & Oriental": { icon: "✨" },
+    "Gourmand":         { icon: "🍯" },
+    "Gourmand & Ambré": { icon: "🍬" },
+    "Gourmand & Floral":{ icon: "🍰" },
+    "Musc":             { icon: "🤍" },
+    "Fruité":           { icon: "🍑" },
+    "Agrumes":          { icon: "🍋" }
 };
 
 const normalize = f => f.trim().replace(/et/g, "&").replace(/\s+/g, " ");
 const fmt = n => new Intl.NumberFormat('fr-FR').format(n);
 const data = perfumes.map(p => ({ ...p, family: normalize(p.family) }));
-const families = [...new Set(data.map(p => p.family))].sort((a, b) =>
-    (familyConfig[a]?.order || 99) - (familyConfig[b]?.order || 99));
+const families = [...new Set(data.map(p => p.family))]
+    .sort((a, b) => Object.keys(familyConfig).indexOf(a) - Object.keys(familyConfig).indexOf(b));
+const familyCount = f => data.filter(p => p.family === f).length;
 
 /* ---------- STATS ---------- */
 document.getElementById('stats').innerHTML = `
     <div class="stat"><div class="stat-number" data-target="${data.length}">0</div><div class="stat-label">Parfums</div></div>
     <div class="stat"><div class="stat-number" data-target="${families.length}">0</div><div class="stat-label">Familles</div></div>
     <div class="stat"><div class="stat-number" data-target="4">0</div><div class="stat-label">Formats</div></div>
+    <div class="stat"><div class="stat-number" data-target="1">0</div><div class="stat-label">Tarif unique</div></div>
 `;
-new IntersectionObserver(es => es.forEach(en => {
+const statObserver = new IntersectionObserver(es => es.forEach(en => {
     if (!en.isIntersecting) return;
     document.querySelectorAll('.stat-number').forEach(el => {
         const target = +el.dataset.target;
@@ -674,154 +632,38 @@ new IntersectionObserver(es => es.forEach(en => {
             el.textContent = cur;
         }, 30);
     });
-    observer.disconnect();
-}), { threshold: .5 }).observe(document.getElementById('stats'));
+    statObserver.disconnect();
+}), { threshold: .5 });
+statObserver.observe(document.getElementById('stats'));
 
 /* ---------- FILTERS ---------- */
 const filtersEl = document.getElementById('filters');
-filtersEl.innerHTML = `<button class="chip active" data-family="all">Tous</button>` +
-    families.map(f => `<button class="chip" data-family="${f}">${familyConfig[f]?.icon || "🔮"} ${f}</button>`).join('');
+filtersEl.innerHTML = `<button class="chip active" data-family="all">Tous · ${data.length}</button>` +
+    families.map(f =>
+        `<button class="chip" data-family="${f}">${familyConfig[f]?.icon || "🔮"} ${f} · ${familyCount(f)}</button>`
+    ).join('');
 
-let activeFilter = 'all', searchQuery = '', currentView = 'gallery';
+let activeFilter = 'all', searchQuery = '';
 
 const filtered = () => data.filter(p =>
     (activeFilter === 'all' || p.family === activeFilter) &&
     (!searchQuery || p.name.toLowerCase().includes(searchQuery.toLowerCase()))
 );
 
-/* ---------- CARD MARKUP ---------- */
-const priceRow = (label, ...cells) =>
-    `<tr><td>${label}</td>${cells.map(c => `<td class="price-value">${c}</td>`).join('')}</tr>`;
+/* ---------- RENDER ---------- */
+const tbody = document.getElementById('tbody');
+const noResults = document.getElementById('noResults');
 
-const cardHTML = (p, i) => `
-    <div class="perfume-card">
-        <div class="card-top">
-            <span class="card-family-tag">${p.family}</span>
-            <span class="card-number">${String(i + 1).padStart(2, '0')}</span>
-        </div>
-        <div class="card-name">${p.name}</div>
-        <table class="price-table">
-            <thead><tr><th></th><th>Parfum</th><th>Huile</th></tr></thead>
-            <tbody>
-                ${priceRow("Grand", `50 ml — ${fmt(P.PARFUM_50)}`, `20 ml — ${fmt(P.HUILE_20)}`)}
-                ${priceRow("Petit", `15 ml — ${fmt(P.PARFUM_15)}`, `10 ml — ${fmt(P.HUILE_10)}`)}
-            </tbody>
-        </table>
-    </div>`;
-
-/* ---------- SWIPE / DRAG logic ---------- */
-function enableSwipe(track, arrows) {
-    let isDown = false, startX = 0, startScroll = 0, moved = false;
-    const [prev, next] = arrows;
-
-    track.addEventListener('pointerdown', e => {
-        isDown = true; moved = false;
-        startX = e.clientX; startScroll = track.scrollLeft;
-        track.classList.add('dragging');
-    });
-    window.addEventListener('pointermove', e => {
-        if (!isDown) return;
-        const dx = e.clientX - startX;
-        if (Math.abs(dx) > 5) moved = true;
-        track.scrollLeft = startScroll - dx;
-    });
-    window.addEventListener('pointerup', () => {
-        isDown = false;
-        track.classList.remove('dragging');
-    });
-    track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
-
-    const scrollByCard = d => track.scrollBy({ left: d * track.firstElementChild.getBoundingClientRect().width, behavior: 'smooth' });
-    prev.addEventListener('click', () => scrollByCard(-1));
-    next.addEventListener('click', () => scrollByCard(1));
-
-    const update = () => {
-        prev.disabled = track.scrollLeft <= 5;
-        next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 5;
-    };
-    track.addEventListener('scroll', update, { passive: true });
-    update();
-
-    /* wheel horizontal on hover */
-    track.addEventListener('wheel', e => {
-        if (Math.abs(e.deltaX) < Math.abs(e.deltaY)) return;
-        e.preventDefault();
-        track.scrollLeft += e.deltaY + e.deltaX;
-    }, { passive: false });
-}
-
-/* ---------- RENDER GALLERY ---------- */
-function renderGallery() {
-    const list = filtered();
-    const gallery = document.getElementById('galleryView');
-    if (list.length === 0) { gallery.innerHTML = ''; return; }
-    const grouped = {};
-    families.forEach(f => grouped[f] = []);
-    list.forEach(p => { (grouped[p.family] = grouped[p.family] || []).push(p); });
-
-    gallery.innerHTML = families.filter(f => grouped[f].length).map(f => {
-        const cfg = familyConfig[f] || { icon: "🔮" };
-        return `
-        <section class="family-block" data-family-block="${f}">
-            <div class="family-head">
-                <div class="family-badge">${cfg.icon}</div>
-                <h2>${f}<small>${grouped[f].length} parfum${grouped[f].length > 1 ? 's' : ''}</small></h2>
-                <div class="family-arrows">
-                    <button class="arrow-btn prev" aria-label="Précédent">&#8592;</button>
-                    <button class="arrow-btn next" aria-label="Suivant">&#8594;</button>
-                </div>
-            </div>
-            <div class="carousel">
-                <div class="carousel-track">
-                    ${grouped[f].map(cardHTML).join('')}
-                </div>
-            </div>
-        </section>`;
-    }).join('');
-
-    document.querySelectorAll('.family-block').forEach(block => {
-        const track = block.querySelector('.carousel-track');
-        enableSwipe(track, block.querySelectorAll('.arrow-btn'));
-    });
-
-    const obs = new IntersectionObserver(es => es.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-    }), { threshold: .1 });
-    document.querySelectorAll('.family-block').forEach(b => obs.observe(b));
-}
-
-/* ---------- RENDER TABLE ---------- */
-function renderTable() {
-    const list = filtered();
-    const tbl = document.getElementById('tableView');
-    if (list.length === 0) { tbl.innerHTML = ''; return; }
-    tbl.innerHTML = `
-    <table class="tbl">
-        <thead><tr>
-            <th>#</th><th>Parfum</th><th>Catégorie</th>
-            <th>50 ml</th><th>15 ml</th><th>20 ml</th><th>10 ml</th>
-        </tr></thead>
-        <tbody>
-        ${list.map((p, i) => `
-            <tr>
-                <td>${String(i + 1).padStart(2, '0')}</td>
-                <td>${p.name}</td>
-                <td>${familyConfig[p.family]?.icon || "🔮"} ${p.family}</td>
-                <td class="tnum">${fmt(P.PARFUM_50)}</td>
-                <td class="tnum">${fmt(P.PARFUM_15)}</td>
-                <td class="tnum">${fmt(P.HUILE_20)}</td>
-                <td class="tnum">${fmt(P.HUILE_10)}</td>
-            </tr>`).join('')}
-        </tbody>
-    </table>`;
-}
-
-/* ---------- RENDER MAIN ---------- */
 function render() {
     const list = filtered();
-    document.getElementById('noResults').style.display = list.length ? 'none' : 'block';
-    renderGallery();
-    renderTable();
+    noResults.style.display = list.length ? 'none' : 'block';
+    tbody.innerHTML = list.map((p, i) => `
+        <tr>
+            <td>${String(i + 1).padStart(2, '0')}</td>
+            <td>${p.name}</td>
+            <td class="fam">${familyConfig[p.family]?.icon || "🔮"} ${p.family}</td>
+            <td>${p.family === "Oud" ? "Huile" : "Parfum & Huile"}</td>
+        </tr>`).join('') || '';
 }
 
 /* ---------- EVENTS ---------- */
@@ -839,14 +681,13 @@ document.getElementById('searchInput').addEventListener('input', e => {
     render();
 });
 
-document.querySelector('.view-toggle').addEventListener('click', e => {
-    const btn = e.target.closest('.view-btn');
-    if (!btn) return;
-    document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentView = btn.dataset.view;
-    document.getElementById('galleryView').classList.toggle('show', currentView === 'gallery');
-    document.getElementById('tableView').classList.toggle('show', currentView === 'table');
+/* ---------- REVEAL ON SCROLL ---------- */
+const revealObserver = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); }
+}), { threshold: .12 });
+['priceRef', 'catalogWrap'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) revealObserver.observe(el);
 });
 
 render();
