@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Milyardir — Les Familles Olfactives</title>
+    <title>Milyardir — Collection Olfactive Premium</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
@@ -13,15 +13,15 @@
             --gold: #C9A96E;
             --gold-light: #E8D5A8;
             --gold-dark: #A07D3F;
-            --bg-dark: #0D0D0D;
-            --bg-card: #1A1A1A;
-            --bg-card-hover: #222222;
+            --bg-dark: #0B0B0C;
+            --bg-card: #16161A;
+            --bg-card-hover: #1F1F24;
             --text-primary: #F5F0E8;
-            --text-secondary: #A09880;
-            --accent: #C9A96E;
-            --glass: rgba(255,255,255,0.03);
-            --border: rgba(201,169,110,0.15);
+            --text-secondary: #9A9380;
+            --border: rgba(201,169,110,0.16);
         }
+
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: 'Raleway', sans-serif;
@@ -31,31 +31,12 @@
             overflow-x: hidden;
         }
 
-        /* --- Background Particles --- */
-        .bg-particles {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-        .bg-particles span {
-            position: absolute;
-            width: 3px; height: 3px;
-            background: var(--gold);
-            border-radius: 50%;
-            opacity: 0;
-            animation: float-particle linear infinite;
-        }
-        @keyframes float-particle {
-            0% { opacity: 0; transform: translateY(100vh) scale(0); }
-            10% { opacity: 0.6; }
-            90% { opacity: 0.1; }
-            100% { opacity: 0; transform: translateY(-10vh) scale(1); }
-        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
-        /* --- Hero --- */
+        /* ============ HERO ============ */
         .hero {
             position: relative;
             min-height: 100vh;
@@ -66,466 +47,542 @@
             text-align: center;
             padding: 2rem;
             z-index: 1;
+            overflow: hidden;
         }
         .hero::before {
             content: '';
             position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: radial-gradient(ellipse at center, rgba(201,169,110,0.08) 0%, transparent 70%);
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 20% 20%, rgba(201,169,110,0.10), transparent),
+                radial-gradient(ellipse 60% 50% at 80% 80%, rgba(201,169,110,0.06), transparent);
             z-index: -1;
         }
+        .hero-glow {
+            position: absolute;
+            width: 400px; height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201,169,110,0.12), transparent 70%);
+            animation: glow-drift 12s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+        .hero-glow.g1 { top: -100px; left: -100px; }
+        .hero-glow.g2 { bottom: -100px; right: -100px; animation-delay: -6s; }
+        @keyframes glow-drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 30px) scale(1.15); }
+        }
 
-        .brand-icon {
-            width: 90px; height: 90px;
+        .brand-seal {
+            width: 96px; height: 96px;
             border: 2px solid var(--gold);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
+            font-size: 2.4rem;
             color: var(--gold);
             margin-bottom: 2rem;
+            position: relative;
             animation: pulse-glow 3s ease-in-out infinite;
         }
+        .brand-seal::after {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border: 1px solid rgba(201,169,110,0.25);
+            border-radius: 50%;
+            animation: seal-spin 10s linear infinite;
+            border-top-color: transparent;
+        }
+        @keyframes seal-spin { to { transform: rotate(360deg); } }
         @keyframes pulse-glow {
-            0%, 100% { box-shadow: 0 0 20px rgba(201,169,110,0.2); }
-            50% { box-shadow: 0 0 40px rgba(201,169,110,0.4); }
+            0%, 100% { box-shadow: 0 0 20px rgba(201,169,110,0.15); }
+            50% { box-shadow: 0 0 50px rgba(201,169,110,0.4); }
         }
 
         .hero h1 {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-size: clamp(2.4rem, 6vw, 4.6rem);
             font-weight: 400;
-            letter-spacing: 0.15em;
-            margin-bottom: 0.5rem;
+            letter-spacing: 0.14em;
             background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
             -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
             background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
         .hero h1 span {
             display: block;
-            font-size: 0.35em;
-            letter-spacing: 0.5em;
+            font-size: 0.34em;
+            letter-spacing: 0.55em;
             text-transform: uppercase;
-            -webkit-text-fill-color: var(--text-secondary);
             font-family: 'Raleway', sans-serif;
             font-weight: 300;
-            margin-top: 0.5rem;
+            -webkit-text-fill-color: var(--text-secondary);
+            margin-top: 0.6rem;
         }
-        .hero-line {
-            width: 60px;
-            height: 1px;
-            background: var(--gold);
-            margin: 2rem auto;
-        }
+        .hero-line { width: 70px; height: 1px; background: var(--gold); margin: 2.2rem auto; }
         .hero p {
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             color: var(--text-secondary);
-            max-width: 500px;
-            line-height: 1.8;
+            max-width: 540px;
+            line-height: 1.9;
             font-weight: 300;
             letter-spacing: 0.03em;
         }
-        .scroll-indicator {
+        .hero-cta {
+            margin-top: 2.6rem;
+            padding: 1rem 2.6rem;
+            border: 1px solid var(--gold);
+            border-radius: 50px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            transition: all .4s ease;
+            background: transparent;
+            cursor: pointer;
+        }
+        .hero-cta:hover {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: var(--bg-dark);
+            box-shadow: 0 8px 30px rgba(201,169,110,0.35);
+        }
+
+        /* Scroll cue */
+        .scroll-cue {
             position: absolute;
-            bottom: 2.5rem;
+            bottom: 2.2rem;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.5rem;
+            gap: .7rem;
             color: var(--gold);
-            font-size: 0.7rem;
-            letter-spacing: 0.3em;
+            font-size: .66rem;
+            letter-spacing: .35em;
             text-transform: uppercase;
-            animation: bounce 2s ease-in-out infinite;
         }
-        .scroll-indicator svg {
-            width: 20px;
-            height: 20px;
-            stroke: var(--gold);
-        }
-        @keyframes bounce {
-            0%, 100% { transform: translateX(-50%) translateY(0); }
-            50% { transform: translateX(-50%) translateY(8px); }
-        }
+        .scroll-cue .dot { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; animation: cue-bounce 2s infinite; }
+        @keyframes cue-bounce { 0%,100% { transform: translateY(0); opacity: .4; } 50% { transform: translateY(6px); opacity: 1; } }
 
-        /* --- Stats --- */
+        /* ============ STATS ============ */
         .stats {
             position: relative;
             z-index: 1;
             display: flex;
             justify-content: center;
-            gap: 3rem;
+            gap: 4rem;
             padding: 3rem 2rem;
             flex-wrap: wrap;
+            border-bottom: 1px solid var(--border);
         }
-        .stat {
-            text-align: center;
-        }
+        .stat { text-align: center; }
         .stat-number {
             font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
+            font-size: 2.6rem;
             color: var(--gold);
         }
         .stat-label {
-            font-size: 0.75rem;
+            font-size: .72rem;
             color: var(--text-secondary);
-            letter-spacing: 0.2em;
+            letter-spacing: .22em;
             text-transform: uppercase;
-            margin-top: 0.3rem;
+            margin-top: .3rem;
         }
 
-        /* --- Filters --- */
-        .filters-section {
-            position: relative;
-            z-index: 1;
-            padding: 1rem 2rem 2rem;
-            text-align: center;
-        }
-        .filters-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 0.85rem;
-            letter-spacing: 0.3em;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-        }
-        .filters {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.6rem;
-        }
-        .filter-btn {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
-            padding: 0.55rem 1.3rem;
-            border-radius: 50px;
-            font-family: 'Raleway', sans-serif;
-            font-size: 0.78rem;
-            letter-spacing: 0.1em;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            text-transform: uppercase;
-        }
-        .filter-btn:hover {
-            border-color: var(--gold);
-            color: var(--gold);
-            background: rgba(201,169,110,0.06);
-        }
-        .filter-btn.active {
-            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
-            color: var(--bg-dark);
-            border-color: var(--gold);
-            font-weight: 600;
-            box-shadow: 0 4px 20px rgba(201,169,110,0.3);
-        }
-
-        /* --- Family Sections --- */
-        .families-container {
-            position: relative;
-            z-index: 1;
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 1rem 2rem 6rem;
-        }
-
-        .family-section {
-            margin-bottom: 4rem;
-            animation: fadeInUp 0.6s ease forwards;
-            opacity: 0;
-        }
-        .family-section.visible { opacity: 1; }
-
-        .family-header {
-            display: flex;
-            align-items: center;
-            gap: 1.2rem;
-            margin-bottom: 2rem;
-            padding-bottom: 1rem;
+        /* ============ CONTROLS ============ */
+        .controls {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(11,11,12,0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border);
+            padding: 1rem 1.5rem;
         }
-        .family-icon {
-            width: 48px; height: 48px;
-            border-radius: 50%;
+        .controls-inner {
+            max-width: 1400px;
+            margin: 0 auto;
             display: flex;
+            flex-direction: column;
+            gap: .8rem;
             align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            flex-shrink: 0;
         }
-        .family-header h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.6rem;
-            font-weight: 400;
-            color: var(--text-primary);
-            letter-spacing: 0.05em;
-        }
-        .family-header h2 span {
-            font-family: 'Raleway', sans-serif;
-            font-size: 0.7rem;
+        .search-wrapper { position: relative; width: 100%; max-width: 420px; }
+        .search-wrapper svg {
+            position: absolute; left: 1.1rem; top: 50%;
+            transform: translateY(-50%);
+            width: 17px; height: 17px;
             color: var(--text-secondary);
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            margin-left: 0.8rem;
-            font-weight: 300;
-        }
-
-        /* --- Cards Grid --- */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-            gap: 1.2rem;
-        }
-
-        .perfume-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 1.8rem 1.5rem;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-            cursor: default;
-        }
-        .perfume-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 3px;
-            background: linear-gradient(90deg, transparent, var(--gold), transparent);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-        .perfume-card:hover {
-            background: var(--bg-card-hover);
-            border-color: rgba(201,169,110,0.35);
-            transform: translateY(-6px);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px rgba(201,169,110,0.08);
-        }
-        .perfume-card:hover::before { opacity: 1; }
-
-        .card-number {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            color: rgba(201,169,110,0.1);
-            position: absolute;
-            top: 0.8rem; right: 1rem;
-            font-weight: 700;
-        }
-        .card-name {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.2rem;
-            color: var(--text-primary);
-            margin-bottom: 0.6rem;
-            position: relative;
-            z-index: 1;
-        }
-        .card-family {
-            display: inline-block;
-            font-size: 0.7rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--gold);
-            background: rgba(201,169,110,0.08);
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            border: 1px solid rgba(201,169,110,0.15);
-            margin-bottom: 1rem;
-        }
-
-        /* --- Price table --- */
-        .price-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 1rem;
-            background: rgba(255,255,255,0.02);
-            border-radius: 12px;
-            overflow: hidden;
-            font-size: 0.78rem;
-        }
-        .price-table thead { background: rgba(201,169,110,0.1); }
-        .price-table th {
-            font-family: 'Raleway', sans-serif;
-            font-weight: 600;
-            font-size: 0.68rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--gold);
-            padding: 0.6rem 0.5rem;
-            text-align: center;
-        }
-        .price-table td {
-            padding: 0.55rem 0.5rem;
-            text-align: center;
-            color: var(--text-secondary);
-            border-top: 1px solid rgba(201,169,110,0.08);
-        }
-        .price-table td:first-child {
-            color: var(--text-primary);
-            font-weight: 600;
-            font-size: 0.72rem;
-            text-align: left;
-            padding-left: 0.9rem;
-        }
-        .price-table td.price-value {
-            color: var(--gold-light);
-            font-weight: 600;
-            font-size: 0.85rem;
-            letter-spacing: 0.02em;
-        }
-        .price-table tbody tr { transition: background 0.3s ease; }
-        .price-table tbody tr:hover { background: rgba(201,169,110,0.05); }
-
-        /* --- Family colors for icons --- */
-        .fam-ambre .family-icon { background: rgba(201,169,110,0.15); color: #E8A87C; }
-        .fam-boise .family-icon { background: rgba(139,90,43,0.15); color: #C4813B; }
-        .fam-floral .family-icon { background: rgba(220,130,170,0.15); color: #DC82AA; }
-        .fam-frais .family-icon { background: rgba(120,190,220,0.15); color: #78BEDC; }
-        .fam-gourmand .family-icon { background: rgba(210,150,100,0.15); color: #D29664; }
-        .fam-oud .family-icon { background: rgba(120,80,40,0.15); color: #A06828; }
-        .fam-musc .family-icon { background: rgba(180,160,200,0.15); color: #B4A0C8; }
-        .fam-fruite .family-icon { background: rgba(200,100,100,0.15); color: #C86464; }
-        .fam-agrumes .family-icon { background: rgba(220,190,60,0.15); color: #DCBE3C; }
-        .fam-mixte .family-icon { background: rgba(201,169,110,0.15); color: var(--gold); }
-
-        /* --- Search --- */
-        .search-wrapper {
-            position: relative;
-            z-index: 1;
-            max-width: 480px;
-            margin: 0 auto 2rem;
         }
         .search-input {
             width: 100%;
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 50px;
-            padding: 0.9rem 1.5rem 0.9rem 3rem;
+            padding: .75rem 1.4rem .75rem 2.8rem;
             font-family: 'Raleway', sans-serif;
-            font-size: 0.9rem;
+            font-size: .88rem;
             color: var(--text-primary);
             outline: none;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            transition: border-color .3s ease, box-shadow .3s ease;
         }
-        .search-input::placeholder { color: var(--text-secondary); opacity: 0.5; }
-        .search-input:focus {
-            border-color: var(--gold);
-            box-shadow: 0 0 20px rgba(201,169,110,0.1);
+        .search-input::placeholder { color: var(--text-secondary); opacity: .5; }
+        .search-input:focus { border-color: var(--gold); box-shadow: 0 0 20px rgba(201,169,110,.12); }
+
+        .filters-chips {
+            display: flex;
+            gap: .5rem;
+            flex-wrap: wrap;
+            justify-content: center;
         }
-        .search-icon {
-            position: absolute;
-            left: 1.2rem;
-            top: 50%;
-            transform: translateY(-50%);
+        .chip {
+            background: transparent;
+            border: 1px solid var(--border);
             color: var(--text-secondary);
-            width: 18px;
-            height: 18px;
+            padding: .45rem 1.1rem;
+            border-radius: 50px;
+            font-family: 'Raleway', sans-serif;
+            font-size: .72rem;
+            letter-spacing: .08em;
+            cursor: pointer;
+            transition: all .35s ease;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .chip:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,169,110,.06); }
+        .chip.active {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: var(--bg-dark);
+            border-color: var(--gold);
+            font-weight: 600;
+            box-shadow: 0 4px 18px rgba(201,169,110,.3);
         }
 
-        /* --- Footer --- */
-        footer {
+        /* ============ VIEW MODE TOGGLE ============ */
+        .view-toggle {
+            display: flex;
+            gap: .35rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: .25rem;
+        }
+        .view-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            padding: .4rem .9rem;
+            border-radius: 50px;
+            font-size: .72rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all .3s ease;
+            font-family: 'Raleway', sans-serif;
+        }
+        .view-btn.active { background: var(--gold); color: var(--bg-dark); font-weight: 600; }
+
+        /* ============ CAROUSEL (swipe gallery) ============ */
+        main { max-width: 1400px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+
+        .family-block { margin-bottom: 3.5rem; }
+        .family-head {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.4rem;
+        }
+        .family-badge {
+            width: 46px; height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+            background: rgba(201,169,110,.1);
+            border: 1px solid var(--border);
+        }
+        .family-head h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: .04em;
+        }
+        .family-head h2 small {
+            font-family: 'Raleway', sans-serif;
+            font-size: .68rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            margin-left: .5rem;
+        }
+        .family-arrows { margin-left: auto; display: flex; gap: .5rem; }
+        .arrow-btn {
+            width: 38px; height: 38px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            background: transparent;
+            color: var(--gold);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .3s ease;
+        }
+        .arrow-btn:hover { background: var(--gold); color: var(--bg-dark); border-color: var(--gold); }
+        .arrow-btn:disabled { opacity: .3; cursor: default; }
+
+        /* Track */
+        .carousel {
             position: relative;
-            z-index: 1;
+            overflow: hidden;
+            border-radius: 18px;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+        }
+        .carousel-track {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: .4rem 2.5rem 1.2rem;
+            cursor: grab;
+            scrollbar-width: none;
+        }
+        .carousel-track::-webkit-scrollbar { display: none; }
+        .carousel-track.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto !important; }
+        .carousel-track.dragging .perfume-card { pointer-events: none; }
+
+        .perfume-card {
+            flex: 0 0 320px;
+            scroll-snap-align: start;
+            background: linear-gradient(160deg, var(--bg-card), #131316);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 1.6rem 1.4rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform .45s cubic-bezier(.23,1,.32,1), border-color .4s ease, box-shadow .4s ease;
+        }
+        .perfume-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0;
+            transition: opacity .4s ease;
+        }
+        .perfume-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(201,169,110,.4);
+            box-shadow: 0 24px 50px rgba(0,0,0,.45);
+        }
+        .perfume-card:hover::after { opacity: 1; }
+
+        .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: .9rem; }
+        .card-family-tag {
+            font-size: .62rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: rgba(201,169,110,.09);
+            padding: .28rem .7rem;
+            border-radius: 20px;
+            border: 1px solid rgba(201,169,110,.16);
+        }
+        .card-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            color: rgba(201,169,110,.14);
+            font-weight: 700;
+            line-height: 1;
+        }
+        .card-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--text-primary);
+            margin-bottom: 1.1rem;
+            min-height: 1.6em;
+        }
+
+        /* Price table */
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 12px;
+            overflow: hidden;
+            font-size: .76rem;
+            border: 1px solid rgba(201,169,110,.1);
+        }
+        .price-table thead { background: rgba(201,169,110,.1); }
+        .price-table th {
+            font-weight: 600;
+            font-size: .66rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--gold);
+            padding: .55rem .4rem;
+            text-align: center;
+        }
+        .price-table td {
+            padding: .5rem .4rem;
+            text-align: center;
+            color: var(--text-secondary);
+            border-top: 1px solid rgba(201,169,110,.08);
+        }
+        .price-table td:first-child {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: .68rem;
+            text-align: left;
+            padding-left: .8rem;
+            white-space: nowrap;
+        }
+        .price-table td.price-value {
+            color: var(--gold-light);
+            font-weight: 600;
+            font-size: .82rem;
+            white-space: nowrap;
+        }
+        .price-table tbody tr { transition: background .3s ease; }
+        .price-table tbody tr:hover { background: rgba(201,169,110,.05); }
+
+        /* Entrance */
+        .family-block { opacity: 0; transform: translateY(24px); }
+        .family-block.visible { opacity: 1; transform: translateY(0); transition: opacity .7s ease, transform .7s ease; }
+
+        /* ============ TABLE VIEW ============ */
+        .table-view { display: none; }
+        .table-view.show { display: block; }
+        .gallery-view.show { display: block; }
+        .gallery-view { display: none; }
+
+        table.tbl {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            font-size: .78rem;
+        }
+        table.tbl thead { background: rgba(201,169,110,.1); }
+        table.tbl th {
+            text-align: left;
+            padding: .9rem 1rem;
+            font-size: .66rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        table.tbl td {
+            padding: .8rem 1rem;
+            border-top: 1px solid rgba(201,169,110,.08);
+            color: var(--text-secondary);
+        }
+        table.tbl tbody tr { transition: background .3s ease; }
+        table.tbl tbody tr:hover { background: rgba(201,169,110,.05); }
+        table.tbl td:first-child { color: var(--text-primary); font-weight: 600; font-family: 'Playfair Display', serif; font-size: .92rem; }
+        table.tbl td.tnum { font-weight: 600; color: var(--gold-light); white-space: nowrap; }
+
+        /* ============ FOOTER ============ */
+        footer {
             text-align: center;
             padding: 3rem 2rem;
             border-top: 1px solid var(--border);
         }
-        footer .footer-brand {
+        footer .f-brand {
             font-family: 'Playfair Display', serif;
-            font-size: 1.3rem;
+            font-size: 1.35rem;
             color: var(--gold);
-            letter-spacing: 0.1em;
-            margin-bottom: 0.5rem;
+            letter-spacing: .12em;
+            margin-bottom: .4rem;
         }
-        footer p {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            letter-spacing: 0.1em;
-        }
+        footer p { font-size: .72rem; color: var(--text-secondary); letter-spacing: .12em; }
 
-        /* --- No results --- */
-        .no-results {
-            text-align: center;
-            padding: 4rem 2rem;
-            color: var(--text-secondary);
-            font-style: italic;
-            display: none;
-        }
+        .no-results { display: none; text-align: center; padding: 4rem 2rem; color: var(--text-secondary); font-style: italic; }
 
-        /* --- Animations --- */
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* --- Responsive --- */
         @media (max-width: 768px) {
-            .cards-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.8rem; }
-            .stats { gap: 1.5rem; }
-            .stat-number { font-size: 2rem; }
-            .family-header h2 { font-size: 1.2rem; }
-            .perfume-card { padding: 1.4rem 1.2rem; }
+            .stats { gap: 2rem; }
+            .stat-number { font-size: 2.1rem; }
+            .perfume-card { flex-basis: 280px; }
+            .carousel-track { padding: .4rem 1.2rem 1.2rem; }
+            .family-arrows { display: none; }
         }
         @media (max-width: 480px) {
-            .cards-grid { grid-template-columns: 1fr; }
+            .perfume-card { flex-basis: calc(100vw - 5rem); }
         }
-
-        /* --- Custom scrollbar --- */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: var(--bg-dark); }
-        ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        }
     </style>
 </head>
 <body>
 
-    <div class="bg-particles" id="particles"></div>
-
-    <!-- Hero -->
+    <!-- HERO -->
     <section class="hero">
-        <div class="brand-icon">M</div>
-        <h1>MILYARDIR<span>Catalogue des Familles Olfactives</span></h1>
+        <div class="hero-glow g1"></div>
+        <div class="hero-glow g2"></div>
+        <div class="brand-seal">M</div>
+        <h1>MILYARDIR<span>Collection Olfactive de Luxe</span></h1>
         <div class="hero-line"></div>
-        <p>Découvrez notre collection raffinée de parfums, sublimement classés par familles olfactives.</p>
-        <div class="scroll-indicator">
-            <span>Explorer</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-        </div>
+        <p>Glissez horizontalement à travers nos familles olfactives et découvrez chaque flacon, ses formats et ses tarifs.</p>
+        <button class="hero-cta" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">Explorer la collection</button>
+        <div class="scroll-cue"><span>Balayez</span><div class="dot"></div></div>
     </section>
 
-    <!-- Stats -->
+    <!-- STATS -->
     <div class="stats" id="stats"></div>
 
-    <!-- Filters & Search -->
-    <div class="filters-section">
-        <p class="filters-title">Filtrer par famille</p>
-        <div class="filters" id="filters"></div>
-    </div>
-    <div class="search-wrapper">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input type="text" class="search-input" id="searchInput" placeholder="Rechercher un parfum...">
+    <!-- CONTROLS -->
+    <div class="controls">
+        <div class="controls-inner">
+            <div class="search-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input type="text" class="search-input" id="searchInput" placeholder="Rechercher un parfum...">
+            </div>
+            <div class="filters-chips" id="filters"></div>
+            <div class="view-toggle">
+                <button class="view-btn active" data-view="gallery">Galerie</button>
+                <button class="view-btn" data-view="table">Tableau</button>
+            </div>
+        </div>
     </div>
 
-    <!-- Families -->
-    <div class="families-container" id="familiesContainer"></div>
+    <!-- CATALOGUE -->
+    <main id="catalogue">
+        <div class="gallery-view show" id="galleryView"></div>
+        <div class="table-view" id="tableView"></div>
+    </main>
+
     <div class="no-results" id="noResults">
-        <p>Aucun parfum ne correspond à votre recherche...</p>
+        <p>Aucun parfum ne correspond à votre recherche ou à ce filtre.</p>
     </div>
 
-    <!-- Footer -->
     <footer>
-        <div class="footer-brand">MILYARDIR</div>
+        <div class="f-brand">MILYARDIR</div>
         <p>&copy; 2026 Milyardir — Tous droits réservés</p>
     </footer>
 
 <script>
+const P = {
+    PARFUM_50: 15000,
+    PARFUM_15: 4000,
+    HUILE_20: 6000,
+    HUILE_10: 3000
+};
+
 const perfumes = [
     { name: "Nuage d'Or", family: "Frais" },
     { name: "Supreme Bouquet", family: "Ambré & Oriental" },
@@ -572,173 +629,224 @@ const perfumes = [
 ];
 
 const familyConfig = {
-    "Oud":              { icon: "🪵", cls: "fam-oud",     order: 1 },
-    "Boisé":            { icon: "🌲", cls: "fam-boise",    order: 2 },
-    "Boisé & Ambré":    { icon: "🪵", cls: "fam-boise",    order: 3 },
-    "Boisé & Oriental": { icon: "🌙", cls: "fam-ambre",    order: 4 },
-    "Floral":           { icon: "🌸", cls: "fam-floral",   order: 5 },
-    "Floral & Ambré":   { icon: "🌹", cls: "fam-floral",   order: 6 },
-    "Floral & Boisé":   { icon: "🌿", cls: "fam-mixte",    order: 7 },
-    "Floral & Fruité":  { icon: "🌷", cls: "fam-floral",   order: 8 },
-    "Floral & Musqué":  { icon: "💐", cls: "fam-musc",     order: 9 },
-    "Floral/Frais":     { icon: "🌺", cls: "fam-floral",   order: 10 },
-    "Frais":            { icon: "❄️", cls: "fam-frais",    order: 11 },
-    "Frais & Boisé":    { icon: "🏔️", cls: "fam-frais",    order: 12 },
-    "Ambré & Oriental": { icon: "✨", cls: "fam-ambre",    order: 13 },
-    "Gourmand":         { icon: "🍯", cls: "fam-gourmand", order: 14 },
-    "Gourmand & Ambré": { icon: "🍬", cls: "fam-gourmand", order: 15 },
-    "Gourmand & Floral":{ icon: "🍰", cls: "fam-gourmand", order: 16 },
-    "Musc":             { icon: "🤍", cls: "fam-musc",     order: 17 },
-    "Fruité":           { icon: "🍑", cls: "fam-fruite",   order: 18 },
-    "Agrumes":          { icon: "🍋", cls: "fam-agrumes",  order: 19 }
+    "Oud":              { icon: "🪵", order: 1 },
+    "Boisé":            { icon: "🌲", order: 2 },
+    "Boisé & Ambré":    { icon: "🪵", order: 3 },
+    "Boisé & Oriental": { icon: "🌙", order: 4 },
+    "Floral":           { icon: "🌸", order: 5 },
+    "Floral & Ambré":   { icon: "🌹", order: 6 },
+    "Floral & Boisé":   { icon: "🌿", order: 7 },
+    "Floral & Fruité":  { icon: "🌷", order: 8 },
+    "Floral & Musqué":  { icon: "💐", order: 9 },
+    "Floral/Frais":     { icon: "🌺", order: 10 },
+    "Frais":            { icon: "❄️", order: 11 },
+    "Frais & Boisé":    { icon: "🏔️", order: 12 },
+    "Ambré & Oriental": { icon: "✨", order: 13 },
+    "Gourmand":         { icon: "🍯", order: 14 },
+    "Gourmand & Ambré": { icon: "🍬", order: 15 },
+    "Gourmand & Floral":{ icon: "🍰", order: 16 },
+    "Musc":             { icon: "🤍", order: 17 },
+    "Fruité":           { icon: "🍑", order: 18 },
+    "Agrumes":          { icon: "🍋", order: 19 }
 };
 
-function normalizeFamily(f) { return f.trim().replace(/et/g, "&").replace(/\s+/g, " "); }
-const normalized = perfumes.map(p => ({ ...p, family: normalizeFamily(p.family) }));
-const families = [...new Set(normalized.map(p => p.family))].sort((a, b) => {
-    const ca = familyConfig[a]?.order || 99;
-    const cb = familyConfig[b]?.order || 99;
-    return ca - cb;
-});
+const normalize = f => f.trim().replace(/et/g, "&").replace(/\s+/g, " ");
+const fmt = n => new Intl.NumberFormat('fr-FR').format(n);
+const data = perfumes.map(p => ({ ...p, family: normalize(p.family) }));
+const families = [...new Set(data.map(p => p.family))].sort((a, b) =>
+    (familyConfig[a]?.order || 99) - (familyConfig[b]?.order || 99));
 
-const familyCount = families.map(f => ({ name: f, count: normalized.filter(p => p.family === f).length }));
+/* ---------- STATS ---------- */
+document.getElementById('stats').innerHTML = `
+    <div class="stat"><div class="stat-number" data-target="${data.length}">0</div><div class="stat-label">Parfums</div></div>
+    <div class="stat"><div class="stat-number" data-target="${families.length}">0</div><div class="stat-label">Familles</div></div>
+    <div class="stat"><div class="stat-number" data-target="4">0</div><div class="stat-label">Formats</div></div>
+`;
+new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    document.querySelectorAll('.stat-number').forEach(el => {
+        const target = +el.dataset.target;
+        let cur = 0;
+        const step = Math.max(1, Math.floor(target / 40));
+        const t = setInterval(() => {
+            cur += step;
+            if (cur >= target) { cur = target; clearInterval(t); }
+            el.textContent = cur;
+        }, 30);
+    });
+    observer.disconnect();
+}), { threshold: .5 }).observe(document.getElementById('stats'));
 
-/* --- Particles --- */
-const particlesContainer = document.getElementById('particles');
-for (let i = 0; i < 30; i++) {
-    const span = document.createElement('span');
-    span.style.left = Math.random() * 100 + '%';
-    span.style.animationDuration = (8 + Math.random() * 12) + 's';
-    span.style.animationDelay = Math.random() * 10 + 's';
-    span.style.width = span.style.height = (2 + Math.random() * 3) + 'px';
-    particlesContainer.appendChild(span);
+/* ---------- FILTERS ---------- */
+const filtersEl = document.getElementById('filters');
+filtersEl.innerHTML = `<button class="chip active" data-family="all">Tous</button>` +
+    families.map(f => `<button class="chip" data-family="${f}">${familyConfig[f]?.icon || "🔮"} ${f}</button>`).join('');
+
+let activeFilter = 'all', searchQuery = '', currentView = 'gallery';
+
+const filtered = () => data.filter(p =>
+    (activeFilter === 'all' || p.family === activeFilter) &&
+    (!searchQuery || p.name.toLowerCase().includes(searchQuery.toLowerCase()))
+);
+
+/* ---------- CARD MARKUP ---------- */
+const priceRow = (label, ...cells) =>
+    `<tr><td>${label}</td>${cells.map(c => `<td class="price-value">${c}</td>`).join('')}</tr>`;
+
+const cardHTML = (p, i) => `
+    <div class="perfume-card">
+        <div class="card-top">
+            <span class="card-family-tag">${p.family}</span>
+            <span class="card-number">${String(i + 1).padStart(2, '0')}</span>
+        </div>
+        <div class="card-name">${p.name}</div>
+        <table class="price-table">
+            <thead><tr><th></th><th>Parfum</th><th>Huile</th></tr></thead>
+            <tbody>
+                ${priceRow("Grand", `50 ml — ${fmt(P.PARFUM_50)}`, `20 ml — ${fmt(P.HUILE_20)}`)}
+                ${priceRow("Petit", `15 ml — ${fmt(P.PARFUM_15)}`, `10 ml — ${fmt(P.HUILE_10)}`)}
+            </tbody>
+        </table>
+    </div>`;
+
+/* ---------- SWIPE / DRAG logic ---------- */
+function enableSwipe(track, arrows) {
+    let isDown = false, startX = 0, startScroll = 0, moved = false;
+    const [prev, next] = arrows;
+
+    track.addEventListener('pointerdown', e => {
+        isDown = true; moved = false;
+        startX = e.clientX; startScroll = track.scrollLeft;
+        track.classList.add('dragging');
+    });
+    window.addEventListener('pointermove', e => {
+        if (!isDown) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 5) moved = true;
+        track.scrollLeft = startScroll - dx;
+    });
+    window.addEventListener('pointerup', () => {
+        isDown = false;
+        track.classList.remove('dragging');
+    });
+    track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+    const scrollByCard = d => track.scrollBy({ left: d * track.firstElementChild.getBoundingClientRect().width, behavior: 'smooth' });
+    prev.addEventListener('click', () => scrollByCard(-1));
+    next.addEventListener('click', () => scrollByCard(1));
+
+    const update = () => {
+        prev.disabled = track.scrollLeft <= 5;
+        next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 5;
+    };
+    track.addEventListener('scroll', update, { passive: true });
+    update();
+
+    /* wheel horizontal on hover */
+    track.addEventListener('wheel', e => {
+        if (Math.abs(e.deltaX) < Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        track.scrollLeft += e.deltaY + e.deltaX;
+    }, { passive: false });
 }
 
-/* --- Stats --- */
-document.getElementById('stats').innerHTML = `
-    <div class="stat"><div class="stat-number" data-target="${normalized.length}">0</div><div class="stat-label">Parfums</div></div>
-    <div class="stat"><div class="stat-number" data-target="${families.length}">0</div><div class="stat-label">Familles</div></div>
-`;
-
-/* --- Animate counters --- */
-const observer0 = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            document.querySelectorAll('.stat-number').forEach(el => {
-                const target = +el.dataset.target;
-                let current = 0;
-                const step = Math.max(1, Math.floor(target / 40));
-                const timer = setInterval(() => {
-                    current += step;
-                    if (current >= target) { current = target; clearInterval(timer); }
-                    el.textContent = current;
-                }, 30);
-            });
-            observer0.disconnect();
-        }
-    });
-}, { threshold: 0.5 });
-observer0.observe(document.getElementById('stats'));
-
-/* --- Filters --- */
-const filtersEl = document.getElementById('filters');
-filtersEl.innerHTML = `<button class="filter-btn active" data-family="all">Tous</button>` +
-    families.map(f => {
-        const cfg = familyConfig[f] || { icon: "🔮", cls: "fam-mixte" };
-        return `<button class="filter-btn" data-family="${f}">${cfg.icon} ${f}</button>`;
-    }).join('');
-
-let activeFilter = 'all';
-let searchQuery = '';
-
-function render() {
-    const container = document.getElementById('familiesContainer');
-    const noResults = document.getElementById('noResults');
-    let filtered = normalized;
-    if (activeFilter !== 'all') filtered = filtered.filter(p => p.family === activeFilter);
-    if (searchQuery) filtered = filtered.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()));
-
-    if (filtered.length === 0) {
-        container.innerHTML = '';
-        noResults.style.display = 'block';
-        return;
-    }
-    noResults.style.display = 'none';
-
+/* ---------- RENDER GALLERY ---------- */
+function renderGallery() {
+    const list = filtered();
+    const gallery = document.getElementById('galleryView');
+    if (list.length === 0) { gallery.innerHTML = ''; return; }
     const grouped = {};
     families.forEach(f => grouped[f] = []);
-    filtered.forEach(p => {
-        if (!grouped[p.family]) grouped[p.family] = [];
-        grouped[p.family].push(p);
+    list.forEach(p => { (grouped[p.family] = grouped[p.family] || []).push(p); });
+
+    gallery.innerHTML = families.filter(f => grouped[f].length).map(f => {
+        const cfg = familyConfig[f] || { icon: "🔮" };
+        return `
+        <section class="family-block" data-family-block="${f}">
+            <div class="family-head">
+                <div class="family-badge">${cfg.icon}</div>
+                <h2>${f}<small>${grouped[f].length} parfum${grouped[f].length > 1 ? 's' : ''}</small></h2>
+                <div class="family-arrows">
+                    <button class="arrow-btn prev" aria-label="Précédent">&#8592;</button>
+                    <button class="arrow-btn next" aria-label="Suivant">&#8594;</button>
+                </div>
+            </div>
+            <div class="carousel">
+                <div class="carousel-track">
+                    ${grouped[f].map(cardHTML).join('')}
+                </div>
+            </div>
+        </section>`;
+    }).join('');
+
+    document.querySelectorAll('.family-block').forEach(block => {
+        const track = block.querySelector('.carousel-track');
+        enableSwipe(track, block.querySelectorAll('.arrow-btn'));
     });
 
-    let html = '';
-    let delay = 0;
-    families.forEach(f => {
-        const items = grouped[f];
-        if (!items || items.length === 0) return;
-        const cfg = familyConfig[f] || { icon: "🔮", cls: "fam-mixte" };
-        html += `
-        <div class="family-section ${cfg.cls}" style="animation-delay:${delay}ms" data-family-section="${f}">
-            <div class="family-header">
-                <div class="family-icon">${cfg.icon}</div>
-                <h2>${f}<span>${items.length} parfum${items.length > 1 ? 's' : ''}</span></h2>
-            </div>
-            <div class="cards-grid">
-                ${items.map((p, i) => `
-                    <div class="perfume-card" style="animation: fadeInUp 0.5s ease ${i * 0.06}s forwards; opacity:0;">
-                        <div class="card-number">${String(i + 1).padStart(2, '0')}</div>
-                        <div class="card-name">${p.name}</div>
-                        <span class="card-family">${p.family}</span>
-                        <table class="price-table">
-                            <thead>
-                                <tr>
-                                    <th></th>
-                                    <th>Parfum</th>
-                                    <th>Huile</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Grand</td>
-                                    <td class="price-value">50 ml — 15.000</td>
-                                    <td class="price-value">20 ml — 6.000</td>
-                                </tr>
-                                <tr>
-                                    <td>Petit</td>
-                                    <td class="price-value">15 ml — 4.000</td>
-                                    <td class="price-value">10 ml — 3.000</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                `).join('')}
-            </div>
-        </div>`;
-        delay += 80;
-    });
-    container.innerHTML = html;
-
-    /* observe family sections */
-    const sections = container.querySelectorAll('.family-section');
-    const obs = new IntersectionObserver(entries => {
-        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-    }, { threshold: 0.1 });
-    sections.forEach(s => obs.observe(s));
+    const obs = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    }), { threshold: .1 });
+    document.querySelectorAll('.family-block').forEach(b => obs.observe(b));
 }
 
+/* ---------- RENDER TABLE ---------- */
+function renderTable() {
+    const list = filtered();
+    const tbl = document.getElementById('tableView');
+    if (list.length === 0) { tbl.innerHTML = ''; return; }
+    tbl.innerHTML = `
+    <table class="tbl">
+        <thead><tr>
+            <th>#</th><th>Parfum</th><th>Catégorie</th>
+            <th>50 ml</th><th>15 ml</th><th>20 ml</th><th>10 ml</th>
+        </tr></thead>
+        <tbody>
+        ${list.map((p, i) => `
+            <tr>
+                <td>${String(i + 1).padStart(2, '0')}</td>
+                <td>${p.name}</td>
+                <td>${familyConfig[p.family]?.icon || "🔮"} ${p.family}</td>
+                <td class="tnum">${fmt(P.PARFUM_50)}</td>
+                <td class="tnum">${fmt(P.PARFUM_15)}</td>
+                <td class="tnum">${fmt(P.HUILE_20)}</td>
+                <td class="tnum">${fmt(P.HUILE_10)}</td>
+            </tr>`).join('')}
+        </tbody>
+    </table>`;
+}
+
+/* ---------- RENDER MAIN ---------- */
+function render() {
+    const list = filtered();
+    document.getElementById('noResults').style.display = list.length ? 'none' : 'block';
+    renderGallery();
+    renderTable();
+}
+
+/* ---------- EVENTS ---------- */
 filtersEl.addEventListener('click', e => {
-    const btn = e.target.closest('.filter-btn');
-    if (!btn) return;
-    filtersEl.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    activeFilter = btn.dataset.family;
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    filtersEl.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    activeFilter = chip.dataset.family;
     render();
 });
 
 document.getElementById('searchInput').addEventListener('input', e => {
     searchQuery = e.target.value;
     render();
+});
+
+document.querySelector('.view-toggle').addEventListener('click', e => {
+    const btn = e.target.closest('.view-btn');
+    if (!btn) return;
+    document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentView = btn.dataset.view;
+    document.getElementById('galleryView').classList.toggle('show', currentView === 'gallery');
+    document.getElementById('tableView').classList.toggle('show', currentView === 'table');
 });
 
 render();
