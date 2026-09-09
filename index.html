@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milyardir — Les Familles Olfactives</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --gold: #C9A96E;
+            --gold-light: #E8D5A8;
+            --gold-dark: #A07D3F;
+            --bg-dark: #0D0D0D;
+            --bg-card: #1A1A1A;
+            --bg-card-hover: #222222;
+            --text-primary: #F5F0E8;
+            --text-secondary: #A09880;
+            --accent: #C9A96E;
+            --glass: rgba(255,255,255,0.03);
+            --border: rgba(201,169,110,0.15);
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- Background Particles --- */
+        .bg-particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .bg-particles span {
+            position: absolute;
+            width: 3px; height: 3px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+            animation: float-particle linear infinite;
+        }
+        @keyframes float-particle {
+            0% { opacity: 0; transform: translateY(100vh) scale(0); }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.1; }
+            100% { opacity: 0; transform: translateY(-10vh) scale(1); }
+        }
+
+        /* --- Hero --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            z-index: 1;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(ellipse at center, rgba(201,169,110,0.08) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .brand-icon {
+            width: 90px; height: 90px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(201,169,110,0.2); }
+            50% { box-shadow: 0 0 40px rgba(201,169,110,0.4); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero h1 span {
+            display: block;
+            font-size: 0.35em;
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            -webkit-text-fill-color: var(--text-secondary);
+            font-family: 'Raleway', sans-serif;
+            font-weight: 300;
+            margin-top: 0.5rem;
+        }
+        .hero-line {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 2rem auto;
+        }
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+            line-height: 1.8;
+            font-weight: 300;
+            letter-spacing: 0.03em;
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gold);
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        .scroll-indicator svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--gold);
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* --- Stats --- */
+        .stats {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            padding: 3rem 2rem;
+            flex-wrap: wrap;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+        }
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-top: 0.3rem;
+        }
+
+        /* --- Filters --- */
+        .filters-section {
+            position: relative;
+            z-index: 1;
+            padding: 1rem 2rem 2rem;
+            text-align: center;
+        }
+        .filters-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.55rem 1.3rem;
+            border-radius: 50px;
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+        }
+        .filter-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(201,169,110,0.06);
+        }
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: var(--bg-dark);
+            border-color: var(--gold);
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(201,169,110,0.3);
+        }
+
+        /* --- Family Sections --- */
+        .families-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1rem 2rem 6rem;
+        }
+
+        .family-section {
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+        .family-section.visible { opacity: 1; }
+
+        .family-header {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .family-icon {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+        .family-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            letter-spacing: 0.05em;
+        }
+        .family-header h2 span {
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-left: 0.8rem;
+            font-weight: 300;
+        }
+
+        /* --- Cards Grid --- */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .perfume-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.8rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: default;
+        }
+        .perfume-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .perfume-card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(201,169,110,0.35);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px rgba(201,169,110,0.08);
+        }
+        .perfume-card:hover::before { opacity: 1; }
+
+        .card-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: rgba(201,169,110,0.1);
+            position: absolute;
+            top: 0.8rem; right: 1rem;
+            font-weight: 700;
+        }
+        .card-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            margin-bottom: 0.6rem;
+            position: relative;
+            z-index: 1;
+        }
+        .card-family {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: rgba(201,169,110,0.08);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            border: 1px solid rgba(201,169,110,0.15);
+        }
+
+        /* --- Family colors for icons --- */
+        .fam-ambre .family-icon { background: rgba(201,169,110,0.15); color: #E8A87C; }
+        .fam-boise .family-icon { background: rgba(139,90,43,0.15); color: #C4813B; }
+        .fam-floral .family-icon { background: rgba(220,130,170,0.15); color: #DC82AA; }
+        .fam-frais .family-icon { background: rgba(120,190,220,0.15); color: #78BEDC; }
+        .fam-gourmand .family-icon { background: rgba(210,150,100,0.15); color: #D29664; }
+        .fam-oud .family-icon { background: rgba(120,80,40,0.15); color: #A06828; }
+        .fam-musc .family-icon { background: rgba(180,160,200,0.15); color: #B4A0C8; }
+        .fam-fruite .family-icon { background: rgba(200,100,100,0.15); color: #C86464; }
+        .fam-agrumes .family-icon { background: rgba(220,190,60,0.15); color: #DCBE3C; }
+        .fam-mixte .family-icon { background: rgba(201,169,110,0.15); color: var(--gold); }
+
+        /* --- Search --- */
+        .search-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 480px;
+            margin: 0 auto 2rem;
+        }
+        .search-input {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 0.9rem 1.5rem 0.9rem 3rem;
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .search-input::placeholder { color: var(--text-secondary); opacity: 0.5; }
+        .search-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(201,169,110,0.1);
+        }
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            width: 18px;
+            height: 18px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+        footer .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--gold);
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+        footer p {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.1em;
+        }
+
+        /* --- No results --- */
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            display: none;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .cards-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.8rem; }
+            .stats { gap: 1.5rem; }
+            .stat-number { font-size: 2rem; }
+            .family-header h2 { font-size: 1.2rem; }
+            .perfume-card { padding: 1.4rem 1.2rem; }
+        }
+        @media (max-width: 480px) {
+            .cards-grid { grid-template-columns: 1fr; }
+        }
+
+        /* --- Custom scrollbar --- */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+    </style>
+</head>
+<body>
+
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="brand-icon">M</div>
+        <h1>MILYARDIR<span>Catalogue des Familles Olfactives</span></h1>
+        <div class="hero-line"></div>
+        <p>Découvrez notre collection raffinée de parfums, sublimement classés par familles olfactives.</p>
+        <div class="scroll-indicator">
+            <span>Explorer</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats" id="stats"></div>
+
+    <!-- Filters & Search -->
+    <div class="filters-section">
+        <p class="filters-title">Filtrer par famille</p>
+        <div class="filters" id="filters"></div>
+    </div>
+    <div class="search-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" class="search-input" id="searchInput" placeholder="Rechercher un parfum...">
+    </div>
+
+    <!-- Families -->
+    <div class="families-container" id="familiesContainer"></div>
+    <div class="no-results" id="noResults">
+        <p>Aucun parfum ne correspond à votre recherche...</p>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-brand">MILYARDIR</div>
+        <p>&copy; 2026 Milyardir — Tous droits réservés</p>
+    </footer>
+
+<script>
+const perfumes = [
+    { name: "Nuage d'Or", family: "Frais" },
+    { name: "Supreme Bouquet", family: "Ambré & Oriental" },
+    { name: "Sandalwood", family: "Boisé" },
+    { name: "Homme Intense", family: "Boisé & Ambré" },
+    { name: "Good Boy", family: "Boisé & Ambré" },
+    { name: "Aventurine", family: "Boisé & Ambré" },
+    { name: "Hemalaya", family: "Boisé & Oriental" },
+    { name: "Muse Royale", family: "Floral" },
+    { name: "Hibiscus", family: "Floral/Frais" },
+    { name: "Libre Élégance", family: "Floral" },
+    { name: "Valentina", family: "Floral" },
+    { name: "Idole", family: "Floral" },
+    { name: "Rich Lady", family: "Floral & Ambré" },
+    { name: "Reflection", family: "Floral & Boisé" },
+    { name: "Amethys", family: "Floral & Fruité" },
+    { name: "Valaya", family: "Floral & Musqué" },
+    { name: "Snowfall", family: "Frais" },
+    { name: "Blue Mountain", family: "Frais & Boisé" },
+    { name: "Élixir Sucré", family: "Gourmand" },
+    { name: "Precious Vanilla", family: "Gourmand" },
+    { name: "Caramel Élite", family: "Gourmand" },
+    { name: "The Only One", family: "Floral & Ambré" },
+    { name: "Homme Scandal", family: "Gourmand & Ambré" },
+    { name: "Tabacco Vanille Absolut", family: "Boisé & Ambré" },
+    { name: "Musc Cotton Candy", family: "Musc" },
+    { name: "Rose Candy", family: "Gourmand & Floral" },
+    { name: "Musc Rose", family: "Musc" },
+    { name: "Oud Floral", family: "Oud" },
+    { name: "Lavender Oud", family: "Oud" },
+    { name: "Oud Précieux", family: "Oud" },
+    { name: "Oud Khlifa", family: "Oud" },
+    { name: "Touba Gold", family: "Oud" },
+    { name: "Interlude", family: "Oud" },
+    { name: "Oud Lavender", family: "Oud" },
+    { name: "Sugar Pop", family: "Gourmand" },
+    { name: "Neroli", family: "Agrumes" },
+    { name: "Green Apple", family: "Fruité" },
+    { name: "Tulip", family: "Floral" },
+    { name: "Peach", family: "Fruité" },
+    { name: "Gardenia", family: "Floral" },
+    { name: "Strawberry", family: "Fruité" },
+    { name: "Dove", family: "Frais" }
+];
+
+const familyConfig = {
+    "Oud":              { icon: "🪵", cls: "fam-oud",     order: 1 },
+    "Boisé":            { icon: "🌲", cls: "fam-boise",    order: 2 },
+    "Boisé & Ambré":    { icon: "🪵", cls: "fam-boise",    order: 3 },
+    "Boisé & Oriental": { icon: "🌙", cls: "fam-ambre",    order: 4 },
+    "Floral":           { icon: "🌸", cls: "fam-floral",   order: 5 },
+    "Floral & Ambré":   { icon: "🌹", cls: "fam-floral",   order: 6 },
+    "Floral & Boisé":   { icon: "🌿", cls: "fam-mixte",    order: 7 },
+    "Floral & Fruité":  { icon: "🌷", cls: "fam-floral",   order: 8 },
+    "Floral & Musqué":  { icon: "💐", cls: "fam-musc",     order: 9 },
+    "Floral/Frais":     { icon: "🌺", cls: "fam-floral",   order: 10 },
+    "Frais":            { icon: "❄️", cls: "fam-frais",    order: 11 },
+    "Frais & Boisé":    { icon: "🏔️", cls: "fam-frais",    order: 12 },
+    "Ambré & Oriental": { icon: "✨", cls: "fam-ambre",    order: 13 },
+    "Gourmand":         { icon: "🍯", cls: "fam-gourmand", order: 14 },
+    "Gourmand & Ambré": { icon: "🍬", cls: "fam-gourmand", order: 15 },
+    "Gourmand & Floral":{ icon: "🍰", cls: "fam-gourmand", order: 16 },
+    "Musc":             { icon: "🤍", cls: "fam-musc",     order: 17 },
+    "Fruité":           { icon: "🍑", cls: "fam-fruite",   order: 18 },
+    "Agrumes":          { icon: "🍋", cls: "fam-agrumes",  order: 19 }
+};
+
+function normalizeFamily(f) { return f.trim().replace(/et/g, "&").replace(/\s+/g, " "); }
+const normalized = perfumes.map(p => ({ ...p, family: normalizeFamily(p.family) }));
+const families = [...new Set(normalized.map(p => p.family))].sort((a, b) => {
+    const ca = familyConfig[a]?.order || 99;
+    const cb = familyConfig[b]?.order || 99;
+    return ca - cb;
+});
+
+const familyCount = families.map(f => ({ name: f, count: normalized.filter(p => p.family === f).length }));
+
+/* --- Particles --- */
+const particlesContainer = document.getElementById('particles');
+for (let i = 0; i < 30; i++) {
+    const span = document.createElement('span');
+    span.style.left = Math.random() * 100 + '%';
+    span.style.animationDuration = (8 + Math.random() * 12) + 's';
+    span.style.animationDelay = Math.random() * 10 + 's';
+    span.style.width = span.style.height = (2 + Math.random() * 3) + 'px';
+    particlesContainer.appendChild(span);
+}
+
+/* --- Stats --- */
+document.getElementById('stats').innerHTML = `
+    <div class="stat"><div class="stat-number" data-target="${normalized.length}">0</div><div class="stat-label">Parfums</div></div>
+    <div class="stat"><div class="stat-number" data-target="${families.length}">0</div><div class="stat-label">Familles</div></div>
+`;
+
+/* --- Animate counters --- */
+const observer0 = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            document.querySelectorAll('.stat-number').forEach(el => {
+                const target = +el.dataset.target;
+                let current = 0;
+                const step = Math.max(1, Math.floor(target / 40));
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) { current = target; clearInterval(timer); }
+                    el.textContent = current;
+                }, 30);
+            });
+            observer0.disconnect();
+        }
+    });
+}, { threshold: 0.5 });
+observer0.observe(document.getElementById('stats'));
+
+/* --- Filters --- */
+const filtersEl = document.getElementById('filters');
+filtersEl.innerHTML = `<button class="filter-btn active" data-family="all">Tous</button>` +
+    families.map(f => {
+        const cfg = familyConfig[f] || { icon: "🔮", cls: "fam-mixte" };
+        return `<button class="filter-btn" data-family="${f}">${cfg.icon} ${f}</button>`;
+    }).join('');
+
+let activeFilter = 'all';
+let searchQuery = '';
+
+function render() {
+    const container = document.getElementById('familiesContainer');
+    const noResults = document.getElementById('noResults');
+    let filtered = normalized;
+    if (activeFilter !== 'all') filtered = filtered.filter(p => p.family === activeFilter);
+    if (searchQuery) filtered = filtered.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()));
+
+    if (filtered.length === 0) {
+        container.innerHTML = '';
+        noResults.style.display = 'block';
+        return;
+    }
+    noResults.style.display = 'none';
+
+    const grouped = {};
+    families.forEach(f => grouped[f] = []);
+    filtered.forEach(p => {
+        if (!grouped[p.family]) grouped[p.family] = [];
+        grouped[p.family].push(p);
+    });
+
+    let html = '';
+    let delay = 0;
+    families.forEach(f => {
+        const items = grouped[f];
+        if (!items || items.length === 0) return;
+        const cfg = familyConfig[f] || { icon: "🔮", cls: "fam-mixte" };
+        html += `
+        <div class="family-section ${cfg.cls}" style="animation-delay:${delay}ms" data-family-section="${f}">
+            <div class="family-header">
+                <div class="family-icon">${cfg.icon}</div>
+                <h2>${f}<span>${items.length} parfum${items.length > 1 ? 's' : ''}</span></h2>
+            </div>
+            <div class="cards-grid">
+                ${items.map((p, i) => `
+                    <div class="perfume-card" style="animation: fadeInUp 0.5s ease ${i * 0.06}s forwards; opacity:0;">
+                        <div class="card-number">${String(i + 1).padStart(2, '0')}</div>
+                        <div class="card-name">${p.name}</div>
+                        <span class="card-family">${p.family}</span>
+                    </div>
+                `).join('')}
+            </div>
+        </div>`;
+        delay += 80;
+    });
+    container.innerHTML = html;
+
+    /* observe family sections */
+    const sections = container.querySelectorAll('.family-section');
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    sections.forEach(s => obs.observe(s));
+}
+
+filtersEl.addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    filtersEl.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.family;
+    render();
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+    searchQuery = e.target.value;
+    render();
+});
+
+render();
+</script>
+</body>
+</html>
