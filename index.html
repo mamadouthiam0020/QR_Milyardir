@@ -401,7 +401,7 @@
             width: 100%;
             border-collapse: collapse;
             font-size: .8rem;
-            min-width: 560px;
+            min-width: 420px;
         }
         table.tbl thead { background: rgba(201,169,110,.1); }
         table.tbl th {
@@ -577,7 +577,6 @@
                             <th>#</th>
                             <th>Parfum</th>
                             <th>Catégorie</th>
-                            <th>Format</th>
                         </tr>
                     </thead>
                     <tbody id="tbody"></tbody>
@@ -727,7 +726,6 @@ function render() {
             <td>${String(i + 1).padStart(2, '0')}</td>
             <td>${p.name}</td>
             <td class="fam">${familyConfig[p.family]?.icon || "🔮"} ${p.family}</td>
-            <td>${p.family === "Oud" ? "Huile" : "Parfum & Huile"}</td>
         </tr>`).join('') || '';
 }
 
