@@ -499,10 +499,31 @@
     <!-- CATALOGUE -->
     <main id="catalogue">
 
+        <!-- Catalogue -->
+        <div class="section-title" style="margin-bottom: 1.2rem;">
+            <div class="section-icon">📋</div>
+            <h2>Notre Catalogue</h2>
+        </div>
+        <section class="catalog-table-wrap" id="catalogWrap">
+            <div class="scroll-hint">↔ Balayez le tableau pour voir toutes les colonnes</div>
+            <div class="table-scroll">
+                <table class="tbl">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Parfum</th>
+                            <th>Catégorie</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
         <!-- Référentiel de prix (une seule fois) -->
-        <section class="price-reference" id="priceRef">
+        <section class="price-reference" id="priceRef" style="margin-top: 3.5rem;">
             <div class="section-title">
-                <div class="section-icon">💎</div>
+                <div class="section-icon">💰</div>
                 <h2>Nos Tarifs</h2>
             </div>
             <div class="price-grid">
@@ -531,24 +552,6 @@
                     </div>
                 </div>
             </div>
-
-        </section>
-
-        <!-- Catalogue -->
-        <section class="catalog-table-wrap" id="catalogWrap">
-            <div class="scroll-hint">↔ Balayez le tableau pour voir toutes les colonnes</div>
-            <div class="table-scroll">
-                <table class="tbl">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Parfum</th>
-                            <th>Catégorie</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tbody"></tbody>
-                </table>
-            </div>
         </section>
     </main>
 
@@ -559,6 +562,7 @@
     <footer>
         <img class="footer-logo" src="logo-footer.png" alt="Logo Milyardir">
         <p>&copy; 2026 Milyardir — Tous droits réservés</p>
+        <p style="margin-top: .5rem; font-size: .62rem; color: var(--text-secondary); letter-spacing: .1em; opacity: .7;">Made with ❤️ by Mounir DIGITAL</p>
     </footer>
 
 <script>
