@@ -21,6 +21,14 @@
             --text-secondary: #9A9380;
             --border: rgba(201,169,110,0.16);
         }
+        .light {
+            --bg-dark: #FAF9F6;
+            --bg-card: #F3F0EA;
+            --bg-card-hover: #E9E5DA;
+            --text-primary: #1A1A18;
+            --text-secondary: #7A7263;
+            --border: rgba(201,169,110,0.28);
+        }
 
         html { scroll-behavior: smooth; }
 
@@ -260,6 +268,33 @@
             padding: .4rem;
         }
 
+        /* ============ THEME TOGGLE ============ */
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 1.15rem;
+            transition: transform .2s ease, border-color .3s ease, box-shadow .3s ease;
+        }
+        .theme-toggle:hover { border-color: var(--gold); transform: scale(1.05); }
+        .theme-toggle:focus { outline: none; box-shadow: 0 0 20px rgba(201,169,110,.12); }
+        .theme-toggle .sun { display: none; }
+        .light .theme-toggle .sun { display: block; }
+        .light .theme-toggle .moon { display: none; }
+
+.light .hero-logo-wrap::after { mix-blend-mode: multiply; }
+.light .controls { background: rgba(250,249,246,0.88); }
+.light .catalog-table-wrap { background: var(--bg-card); }
+.light .price-card { background: linear-gradient(160deg, var(--bg-card), #E5DFD2); border-color: rgba(160,125,63,0.35); box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+.light .price-card .p-type { color: var(--gold-dark); }
+.light .price-card .p-format strong { color: var(--gold-dark); }
+
         /* ============ MAIN ============ */
         main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
 
@@ -461,9 +496,24 @@
         @media (max-width: 400px) {
             .scroll-cue { display: none; }
         }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-        }
+        /* ============ GLOBAL POLISH ============ */
+img { max-width: 100%; height: auto; }
+html { overflow-x: hidden; }
+.controls-inner { flex-wrap: wrap; }
+.search-wrapper, .filter-select-wrap { max-width: 100%; }
+.table-scroll { -webkit-overflow-scrolling: touch; }
+.catalog-table-wrap { width: 100%; }
+.price-grid { width: 100%; }
+footer { padding-left: 1rem; padding-right: 1rem; }
+@media (max-width: 320px) {
+  .hero h1 { letter-spacing: .06em; }
+  .hero-cta { padding: .8rem 1.6rem; }
+  .price-grid { grid-template-columns: 1fr; }
+}
+@media (min-width: 1024px) {
+  .controls-inner { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .search-wrapper, .filter-select-wrap { max-width: 380px; }
+}
     </style>
 </head>
 <body>
@@ -493,6 +543,10 @@
                 <svg class="select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
                 <select id="filters" aria-label="Filtrer par catégorie"></select>
             </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Basculer le mode clair/sombre" title="Mode clair/sombre">
+                <span class="theme-icon sun">☀️</span>
+                <span class="theme-icon moon">🌙</span>
+            </button>
         </div>
     </div>
 
@@ -666,6 +720,23 @@ function render() {
             <td class="fam">${familyConfig[p.family]?.icon || "🔮"} ${p.family}</td>
         </tr>`).join('') || '';
 }
+
+/* ---------- THEME ---------- */
+const themeToggle = document.getElementById('themeToggle');
+const htmlEl = document.documentElement;
+const savedTheme = localStorage.getItem('theme');
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+if (savedTheme) {
+    htmlEl.classList.toggle('light', savedTheme === 'light');
+} else {
+    if (!systemDark) htmlEl.classList.add('light');
+}
+
+themeToggle.addEventListener('click', () => {
+    const isLight = htmlEl.classList.toggle('light');
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+});
 
 /* ---------- EVENTS ---------- */
 filtersEl.addEventListener('change', e => {
